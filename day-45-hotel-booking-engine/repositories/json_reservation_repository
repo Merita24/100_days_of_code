@@ -1,0 +1,144 @@
+import json
+from pathlib import Path
+from datetime import datetime
+
+from repositories.reservation_repository import ReservationRepository
+from model.reservation import Reservation
+from model.guest import Guest
+from model.rooms import Rooms
+
+
+class JsonReservationRepository(ReservationRepository):
+
+    def __init__(self, file_path="reservations.json"):
+        self._file_path = Path(file_path)
+        self._reservations = []
+
+        # Load existing reservations when the repository starts
+        self._load_from_file()
+
+    # Convert a Reservation object into a dictionary
+    def _serialize_reservation(self, reservation):
+
+        guest_data = {
+            "guest_id": reservation.guest.guest_id,
+            "full_name": reservation.guest.full_name,
+            "email": reservation.guest.email,
+            "phone_number": reservation.guest.phone_number
+        }
+
+        room_data = {
+            "room_number": reservation.room.room_number,
+            "room_type": reservation.room.room_type,
+            "price": reservation.room.price,
+            "capacity": reservation.room.capacity
+        }
+
+        reservation_data = {
+            "reservation_id": reservation.reservation_id,
+            "guest": guest_data,
+            "room": room_data,
+            "check_in_date": reservation.check_in_date.isoformat(),
+            "check_out_date": reservation.check_out_date.isoformat(),
+            "status": reservation.status
+        }
+
+        return reservation_data
+
+    # Convert a dictionary from JSON back into a Reservation object
+    def _deserialize_reservation(self, data):
+
+        guest_data = data["guest"]
+
+        guest = Guest(
+            guest_data["guest_id"],
+            guest_data["full_name"],
+            guest_data["email"],
+            guest_data["phone_number"]
+        )
+
+        room_data = data["room"]
+
+        room = Rooms(
+            room_data["room_number"],
+            room_data["room_type"],
+            room_data["price"],
+            room_data["capacity"]
+        )
+
+        check_in_date = datetime.fromisoformat(data["check_in_date"])
+        check_out_date = datetime.fromisoformat(data["check_out_date"])
+
+        reservation = Reservation(
+            data["reservation_id"],
+            guest,
+            room,
+            check_in_date,
+            check_out_date
+        )
+
+        # Restore the saved reservation status
+        if data["status"] == "Cancelled":
+            reservation.cancel_reservation()
+        elif data["status"] != "Confirmed":
+            raise ValueError("Unknown reservation status.")
+
+        return reservation
+
+    # Save all reservations to the JSON file
+    def _save_to_file(self):
+
+        data = [
+            self._serialize_reservation(reservation)
+            for reservation in self._reservations
+        ]
+
+        with open(self._file_path, "w") as file:
+            json.dump(data, file, indent=4)
+
+    # Load reservations from the JSON file
+    def _load_from_file(self):
+
+        if not self._file_path.exists():
+            self._reservations = []
+            return
+
+        with open(self._file_path, "r") as file:
+            data = json.load(file)
+
+        self._reservations = [
+            self._deserialize_reservation(item)
+            for item in data
+        ]
+
+    # Add a reservation and save it
+    def add(self, reservation):
+
+        self._reservations.append(reservation)
+        self._save_to_file()
+
+    # Find a reservation using its ID
+    def get_by_id(self, reservation_id):
+
+        for reservation in self._reservations:
+            if reservation.reservation_id == reservation_id:
+                return reservation
+
+        raise ValueError("Reservation not found.")
+
+    # Return all reservations
+    def get_all(self):
+
+        return self._reservations.copy()
+
+    # Update an existing reservation and save the changes
+    def update(self, reservation):
+
+        for index, existing_reservation in enumerate(self._reservations):
+
+            if existing_reservation.reservation_id == reservation.reservation_id:
+                self._reservations[index] = reservation
+                self._save_to_file()
+                return
+
+        raise ValueError("Reservation not found.")

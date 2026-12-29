@@ -1,0 +1,54 @@
+# Hotel Reservation and Booking Engine
+
+## Overview
+A Python-based hotel reservation system built using Object-Oriented Programming principles.
+
+The application allows users to create reservations, check room availability, calculate booking costs, cancel reservations, and persist reservation data using JSON.
+
+## Features
+- Guest management
+- Room management
+- Reservation creation
+- Room availability checking
+- Prevention of overlapping bookings
+- Reservation cancellation
+- Automatic cost calculation
+- JSON data persistence
+
+## Technologies
+- Python
+- Object-Oriented Programming
+- Abstract Base Classes
+- Repository Pattern
+- JSON
+- pathlib
+- datetime
+
+## Project Structure
+
+hotel_reservation_engine/
+- model/
+- services/
+- repositories/
+- main.py
+- reservations.json
+- README.md
+
+## How to Run
+
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Run:
+
+```bash
+python main.py
+```
+
+## Concepts Practised
+- Encapsulation
+- Abstraction
+- Dependency Injection
+- Repository Pattern
+- Serialization and Deserialization
+- File Handling
+- SOLID Principles
