@@ -1,0 +1,122 @@
+from datetime import datetime
+
+from model.rooms import Rooms
+from model.guest import Guest
+from services.booking_service import BookingService
+from repositories.json_reservation_repository import JsonReservationRepository
+
+
+# 1. Create the JSON repository
+repository = JsonReservationRepository()
+
+# 2. Pass the repository into BookingService
+booking_service = BookingService(repository)
+
+
+# 3. Create guests
+guest1 = Guest(
+    1,
+    "John Doe",
+    "john@example.com",
+    "0712345678"
+)
+
+guest2 = Guest(
+    2,
+    "Jane Smith",
+    "jane@example.com",
+    "0798765432"
+)
+
+
+# 4. Create rooms
+room1 = Rooms(101, "Deluxe", 5000, 2)
+room2 = Rooms(102, "Standard", 3000, 2)
+
+
+# 5. Create a reservation
+print("\n--- CREATING RESERVATION ---")
+
+try:
+    reservation1 = booking_service.create_reservation(
+        guest1,
+        room1,
+        datetime(2027, 1, 10),
+        datetime(2027, 1, 13)
+    )
+
+    print(reservation1)
+    print("Total cost:", reservation1.calculate_total_cost())
+
+except ValueError as error:
+    print("Booking error:", error)
+
+
+# 6. Test overlapping bookings
+print("\n--- TESTING ROOM AVAILABILITY ---")
+
+try:
+    booking_service.create_reservation(
+        guest2,
+        room1,
+        datetime(2027, 1, 11),
+        datetime(2027, 1, 14)
+    )
+
+except ValueError as error:
+    print("Expected result:", error)
+
+
+# 7. Book a different room
+print("\n--- BOOKING ANOTHER ROOM ---")
+
+reservation2 = booking_service.create_reservation(
+    guest2,
+    room2,
+    datetime(2027, 1, 10),
+    datetime(2027, 1, 13)
+)
+
+print(reservation2)
+
+
+# 8. Cancel the first reservation
+print("\n--- CANCELLING RESERVATION ---")
+
+booking_service.cancel_reservation(reservation1.reservation_id)
+
+print(
+    "Updated status:",
+    booking_service.get_reservation(
+        reservation1.reservation_id
+    ).status
+)
+
+
+# 9. Test whether the cancelled room can be booked again
+print("\n--- REBOOKING CANCELLED ROOM ---")
+
+guest3 = Guest(
+    3,
+    "Mary Jones",
+    "mary@example.com",
+    "0700112233"
+)
+
+reservation3 = booking_service.create_reservation(
+    guest3,
+    room1,
+    datetime(2027, 1, 11),
+    datetime(2027, 1, 14)
+)
+
+print(reservation3)
+
+
+# 10. Display all reservations
+print("\n--- ALL RESERVATIONS ---")
+
+for reservation in repository.get_all():
+    print(reservation)
+    print("Total cost:", reservation.calculate_total_cost())
+    print("-" * 40)
