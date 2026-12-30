@@ -1,0 +1,80 @@
+
+# Project 47: Geometric Shapes Calculation Engine
+
+## Overview
+
+A Python-based geometric shapes calculator built using Object-Oriented Programming (OOP) principles.
+
+The application calculates the area and perimeter of different geometric shapes using abstraction, inheritance and polymorphism.
+
+## Features
+
+- Calculate the area of a circle.
+- Calculate the perimeter of a circle.
+- Calculate the area of a rectangle.
+- Calculate the perimeter of a rectangle.
+- Calculate the area of a triangle.
+- Calculate the perimeter of a triangle.
+- Validate shape dimensions to prevent invalid inputs.
+
+## Supported Shapes
+
+| Shape | Area Formula | Perimeter Formula |
+|---|---|---|
+| Circle | π × r² | 2 × π × r |
+| Rectangle | length × width | 2 × (length + width) |
+| Triangle | Heron's formula | a + b + c |
+
+## Technologies Used
+
+- Python 3
+- math module
+- Abstract Base Classes (ABC)
+
+## Project Structure
+
+```text
+project_47/
+│
+├── shapes/
+│   ├── __init__.py
+│   ├── shape.py
+│   ├── circle.py
+│   ├── rectangle.py
+│   └── triangle.py
+│
+├── main.py
+└── README.md
+```
+
+## How to Run
+
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Run the application:
+
+```bash
+python main.py
+```
+
+## OOP Concepts Practised
+
+### 1. Abstraction
+Created an abstract Shape class that defines the methods every shape must implement.
+
+### 2. Inheritance
+Circle, Rectangle and Triangle inherit from the Shape class.
+
+### 3. Polymorphism
+Different shape objects implement their own versions of calculate_area() and calculate_perimeter().
+
+### 4. Encapsulation
+Used object attributes and validation to manage shape dimensions.
+
+## Learning Outcome
+
+This project strengthened my understanding of abstract classes, inheritance, polymorphism and object-oriented software design in Python.
+
+---
+
+**100 Days of Code – Project 47 of 100**
