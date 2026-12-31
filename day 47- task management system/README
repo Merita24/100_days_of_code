@@ -1,0 +1,78 @@
+# Project 48: Task Management System
+
+## Overview
+A command-line Task Management System built with Python and Object-Oriented Programming (OOP). The application allows users to create, view, search, complete, and delete tasks while organizing them into pending and completed categories.
+
+## Features
+- **Add Tasks:** Create tasks with a unique ID, name, and description.
+- **View Tasks:** Display all available tasks.
+- **Search Tasks:** Find a specific task using its ID.
+- **Complete Tasks:** Mark pending tasks as completed.
+- **Delete Tasks:** Remove tasks from the task list.
+- **Filter Tasks:** View completed and pending tasks separately.
+
+## Technologies Used
+- Python 3
+- Object-Oriented Programming (OOP)
+- Lists and list comprehensions
+- Exception handling
+
+## Project Structure
+
+```text
+task-management-system/
+│
+├── models/
+│   ├── __init__.py
+│   └── task.py
+│
+├── services/
+│   ├── __init__.py
+│   └── task_manager.py
+│
+├── main.py
+└── README.md
+```
+
+## How to Run
+
+1. Clone the repository:
+
+   ```bash
+   git clone <your-repository-url>
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd task-management-system
+   ```
+
+3. Run the application:
+
+   ```bash
+   python main.py
+   ```
+
+## OOP Concepts Applied
+
+- **Classes and Objects:** Created a `Tasks` class to represent individual tasks and a `TaskManager` class to manage them.
+- **Encapsulation:** Used private attributes to protect task data.
+- **Properties:** Used property decorators to access task attributes.
+- **Methods:** Implemented methods for completing and managing tasks.
+- **Separation of Concerns:** Separated task representation, task management logic, and user interaction into different modules.
+
+## Learning Outcomes
+
+Through this project, I practised:
+
+- Designing classes and objects.
+- Managing collections of objects using Python lists.
+- Implementing encapsulation and properties.
+- Working with unique identifiers.
+- Using exceptions for input validation.
+- Organizing Python applications into modules.
+
+## Limitations
+
+Tasks are stored in memory and are not preserved when
