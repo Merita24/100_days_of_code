@@ -1,0 +1,67 @@
+# Project 50: CSV Data Processing and ETL Pipeline
+
+## Overview
+A Python-based data processing application that extracts sales records from a CSV file, cleans invalid data, calculates sales totals, and exports the processed information into new CSV files.
+
+This project demonstrates the fundamentals of an ETL (Extract, Transform, Load) pipeline.
+
+## Features
+- **Extract:** Reads sales records from a CSV file using Python's built-in CSV module.
+- **Clean:** Removes whitespace, converts numerical values, and skips invalid records.
+- **Process:** Calculates total sales for each product.
+- **Export:** Saves processed records and an overall sales summary into separate CSV files.
+
+## Technologies Used
+- Python 3
+- CSV module
+- File handling
+- Exception handling
+
+## Project Structure
+
+```text
+project_50/
+│
+├── data/
+│   ├── raw_sales.csv
+│   ├── processed_sales.csv
+│   └── sales_summary.csv
+│
+├── services/
+│   ├── __init__.py
+│   └── data_processor.py
+│
+├── main.py
+└── README.md
+```
+
+## How to Run
+
+1. Clone or download the repository.
+2. Open the project folder in VS Code.
+3. Ensure Python 3 is installed.
+4. Open the terminal.
+5. Run:
+
+```bash
+python main.py
+```
+
+The application will process the raw sales data and generate two output files:
+- `processed_sales.csv`
+- `sales_summary.csv`
+
+## Sample Data
+
+| Product | Quantity | Unit Price |
+|---|---:|---:|
+| Laptop | 3 | 50000 |
+| Mouse | 5 | 1500 |
+| Keyboard | 2 | 2500 |
+| Monitor | 4 | 18000 |
+| Headphones | 6 | 3500 |
+
+## Key Concepts Practised
+
+- CSV file extraction using `csv.DictReader()`
+- CSV file writing
