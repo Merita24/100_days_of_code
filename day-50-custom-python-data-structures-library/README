@@ -1,0 +1,31 @@
+# Project 50: Custom Python Data Structures Library
+
+## Overview
+A Python project that implements three fundamental data structures from scratch: Stack, Queue, and Linked List.
+
+The project demonstrates how data structures work internally, how elements are stored and accessed, and how different data structures manage the order of elements.
+
+## Features
+
+### 1. Stack (LIFO)
+Implements a Last In, First Out structure.
+
+Methods:
+- `push()` – Add an item to the stack.
+- `pop()` – Remove and return the top item.
+- `peek()` – View the top item without removing it.
+- `is_empty()` – Check whether the stack is empty.
+
+### 2. Queue (FIFO)
+Implements a First In, First Out structure.
+
+Methods:
+- `enqueue()` – Add an item to the queue.
+- `dequeue()` – Remove and return the first item.
+- `peek()` – View the first item without removing it.
+- `is_empty()` – Check whether the queue is empty.
+
+### 3. Linked List
+Implements a singly linked list using nodes and references.
+
+Methods:
