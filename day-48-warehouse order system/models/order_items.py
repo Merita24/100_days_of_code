@@ -1,7 +1,7 @@
 from models.orders import Orders
 from models.product import Product
 
-class order_items:
+class Order_items:
     def __init__(self,product_id,quantity):
 
         self._product_id = product_id
